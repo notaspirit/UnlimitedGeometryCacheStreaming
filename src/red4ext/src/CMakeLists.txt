@@ -15,11 +15,15 @@ target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE RED4ext::SDK)
 
 set(DEST_DIR "E:/Games/Cyberpunk 2077/red4ext/plugins/UnlimitedGeometryCacheStreaming")
 
-add_custom_command(
-        TARGET ${CMAKE_PROJECT_NAME}
-        POST_BUILD
-        COMMAND ${CMAKE_COMMAND} -E make_directory "${DEST_DIR}"
-        COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "$<TARGET_FILE:${CMAKE_PROJECT_NAME}>"
-        "${DEST_DIR}"
-)
+# Local dev convenience: copy the built DLL to the game directory when it exists.
+# Skipped on CI runners where the game is not installed.
+if(EXISTS "E:/Games/Cyberpunk 2077/red4ext/plugins")
+    add_custom_command(
+            TARGET ${CMAKE_PROJECT_NAME}
+            POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${DEST_DIR}"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "$<TARGET_FILE:${CMAKE_PROJECT_NAME}>"
+            "${DEST_DIR}"
+    )
+endif()
