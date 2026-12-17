@@ -128,15 +128,18 @@ jobs:
 
           Get-Content -LiteralPath 'CHANGELOG.md' -TotalCount 20
 
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
       - name: Configure (CMake)
         shell: pwsh
         run: |
-          cmake -S src/red4ext -B build -G "Visual Studio 17 2022" -A x64
+          cmake -S src/red4ext -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 
       - name: Build RED4ext plugin (Release)
         shell: pwsh
         run: |
-          cmake --build build --config Release
+          cmake --build build
 
       - name: Package mod archive
         shell: pwsh
